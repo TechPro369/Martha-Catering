@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Martha Catering</title>
+<meta name="claude:search" content="A one-page website for Martha Catering, an Ethiopian catering business, with a silent looping video of sizzling tibs at the top, a script Martha Catering logo with crossed spoon and fork and soft tinted service cards. Visitors read about the services, browse the menu packages and send a quote request through a form. It looks like a warm, modern restaurant or caterer landing page with a floating pill menu and soft tinted cards.">
+<meta name="description" content="Martha Catering brings Ethiopian feasts to weddings, offices, holidays and family gatherings: injera, slow-cooked wats, vegan fasting platters and generous buffets.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22118%20104%2064%2064%22%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22136%22%20r%3D%2232%22%20fill%3D%22%239B1C1C%22/%3E%3Cg%20fill%3D%22%23F6E3C2%22%3E%3Cg%20transform%3D%22rotate%28-38%20150%20140%29%22%3E%3Cellipse%20cx%3D%22150%22%20cy%3D%22122%22%20rx%3D%226.2%22%20ry%3D%228.2%22/%3E%3Crect%20x%3D%22148.6%22%20y%3D%22128%22%20width%3D%222.8%22%20height%3D%2226%22%20rx%3D%221.4%22/%3E%3C/g%3E%3Cg%20transform%3D%22rotate%2838%20150%20140%29%22%3E%3Cpath%20d%3D%22M144.6%20113h1.6v10h1.4v-10h1.6v10h1.4v-10h1.6v10h1.4v-10h1.6v11.5q0%204.5-4%205.5v24.5h-2.8V130q-4-1-4-5.5z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFF3E0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,900;1,400&family=Cormorant+Garamond:ital,wght@1,600&family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&family=Yellowtail&family=Noto+Sans+Ethiopic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#FFFCF7; --ink:#24150D; --muted:#6F5E53; --line:#EFE4D6;
+  --berbere:#C8461F; --berbere-d:#A63614; --gold:#E8A317; --green:#2E6B34; --coffee:#2A170D;
+  --disp:"Plus Jakarta Sans",system-ui,sans-serif;
+  --body:"Source Sans 3",system-ui,sans-serif;
+  --script:"Yellowtail","Brush Script MT",cursive;
+  --eth:"Noto Sans Ethiopic",sans-serif;
+  --r:22px;
+}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);line-height:1.08;margin:0;letter-spacing:-.02em}
+p{margin:0}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+.eth{font-family:var(--eth)}
+.ph{text-decoration:underline dotted #E8A317 2px;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:50;padding:12px 0;transition:background .3s,box-shadow .3s,padding .3s}
+.hd.on{background:rgba(255,252,247,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:8px 0}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;text-decoration:none;flex:none}
+.logo .ml{height:44px;width:auto;aspect-ratio:300/165;display:block;transition:height .3s}
+.hd.on .logo .ml{height:40px}
+@media(min-width:980px){.logo .ml{height:70px}.hd.on .logo .ml{height:60px}}
+.pill{display:none;list-style:none;margin:0;padding:6px;gap:2px;background:#fff;border-radius:999px;box-shadow:0 6px 24px rgba(74,40,15,.10),0 0 0 1px rgba(74,40,15,.05)}
+.pill a{display:block;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15.5px;transition:background .2s,color .2s}
+.pill a:hover{background:#FFF1EB;color:var(--berbere)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;border:0;font:700 16px/1 var(--body);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;transition:transform .2s}
+.btn:hover svg{transform:translateX(3px)}
+.b1{background:var(--berbere);color:#fff;box-shadow:0 10px 24px rgba(200,70,31,.28)}
+.b1:hover{background:var(--berbere-d)}
+.b2{background:#fff;color:var(--ink);box-shadow:0 8px 24px rgba(74,40,15,.12)}
+.hd .cta{display:none}
+.tog{width:48px;height:48px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 20px rgba(74,40,15,.12);display:grid;place-items:center;cursor:pointer}
+.tog span,.tog span::before,.tog span::after{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:transform .25s,background .25s}
+.tog span::before,.tog span::after{content:"";position:absolute;left:0}
+.tog span::before{top:-6px}.tog span::after{top:6px}
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(20,10,5,.62);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s;-webkit-tap-highlight-color:transparent}
+.mnav{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(80vw,420px);background:#F3ECE1;box-shadow:-28px 0 60px -10px rgba(20,10,5,.45);padding:calc(28px + env(safe-area-inset-top)) 30px calc(30px + env(safe-area-inset-bottom)) clamp(30px,9vw,52px);display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .55s cubic-bezier(.7,0,.2,1),visibility 0s linear .55s;overflow-y:auto;overscroll-behavior:contain}
+.open .scrim{opacity:1;visibility:visible;transition:opacity .45s ease}
+.open .mnav{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.mclose{align-self:flex-end;width:48px;height:48px;margin-right:-8px;border:0;background:none;cursor:pointer;position:relative;color:var(--ink)}
+.mclose::before,.mclose::after{content:"";position:absolute;left:11px;top:23px;width:26px;height:1.6px;background:currentColor;transform:rotate(45deg)}
+.mclose::after{transform:rotate(-45deg)}
+.mnav ul{list-style:none;margin:clamp(40px,10vh,90px) 0 0;padding:0;display:grid;gap:clamp(22px,5vh,40px)}
+.mnav ul a{display:inline-block;text-decoration:none;font:500 clamp(22px,6.4vw,28px)/1.1 "Playfair Display",Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:#1E1410;padding:4px 0;position:relative}
+.mnav ul a::after{content:"";position:absolute;left:0;bottom:-4px;height:1.5px;width:0;background:var(--berbere);transition:width .3s}
+.mnav ul a:hover::after,.mnav ul a:focus-visible::after{width:100%}
+.mcta{margin-top:clamp(36px,7vh,60px);display:flex;align-items:center;justify-content:center;min-height:62px;border-radius:999px;background:#7A2618;color:#fff;text-decoration:none;font:500 16px/1 "Playfair Display",Georgia,serif;letter-spacing:.22em;text-transform:uppercase;box-shadow:0 14px 30px -12px rgba(122,38,24,.6);transition:background .2s,transform .2s}
+.mcta:active{transform:scale(.98)}.mcta:hover{background:#651E12}
+.mfoot{margin-top:auto;padding-top:32px;font:400 italic 15px/1.4 "Merriweather",Georgia,serif;color:#7A6A5E}
+.mfoot b{display:block;font:700 22px/1 var(--eth);font-style:normal;color:var(--berbere);opacity:.35;margin-bottom:8px}
+.mnav .st8{opacity:0;transform:translateX(24px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.open .mnav .st8{opacity:1;transform:none;transition-delay:calc(.18s + var(--i) * .07s)}
+body.lock{position:fixed;left:0;right:0;overflow:hidden}
+@media(min-width:980px){.pill{display:flex}.hd .cta{display:inline-flex}.tog,.mnav,.scrim{display:none}}
+
+/* hero */
+.hero{position:relative;display:flex;flex-direction:column;background:
+  radial-gradient(60% 40% at 78% 30%,rgba(245,197,24,.28),transparent 70%),
+  radial-gradient(50% 40% at 15% 20%,rgba(200,70,31,.12),transparent 70%),
+  linear-gradient(180deg,#FFF6E8 0%,#FDE7C8 55%,#F7D2A6 100%);overflow:hidden}
+.hero .hi{padding:128px 0 24px;text-align:center;position:relative;z-index:2}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.hero h1{font-size:clamp(38px,min(7vw,10.5vh),88px);font-weight:800;color:var(--ink)}
+.hero h1 .l1{display:block}
+.hero .scr{display:inline-block;position:relative;font:400 clamp(66px,min(12vw,18vh),150px)/1 var(--script);letter-spacing:0;color:var(--berbere);padding:.08em .34em .2em .16em;margin-top:-.06em}
+.hero .scr svg.sw{position:absolute;left:8%;bottom:.02em;width:84%;height:.2em;overflow:visible}
+.spark{position:absolute;right:.04em;top:.1em;width:.3em;height:.3em;color:var(--gold);animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{50%{transform:scale(.7) rotate(25deg);opacity:.6}}
+.hero .lead{max-width:640px;margin:18px auto 0;color:var(--muted);font-size:clamp(17px,2vw,19px)}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.steam path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:.0;animation:steam 4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.3s}.steam path:nth-child(3){animation-delay:2.6s}
+@keyframes steam{0%{opacity:0;transform:translateY(10px)}30%{opacity:.75}100%{opacity:0;transform:translateY(-34px)}}
+.bob{animation:bob 6s ease-in-out infinite}
+.bob2{animation:bob 7s ease-in-out -2s infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.ch{display:inline-block;white-space:pre}
+.js .ch{opacity:0;filter:blur(10px);transform:translateY(.25em);animation:bl .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes bl{to{opacity:1;filter:none;transform:none}}
+.js .scr{clip-path:inset(0 100% 0 0);animation:wipe 1.1s .9s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+.js .scr.done{clip-path:none;animation:none}
+.sw path{stroke-dasharray:1;stroke-dashoffset:0}
+.js .sw path{stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.6,0,.2,1)}
+.js .hero .sw path{animation:draw 1s 1.8s forwards}
+.js .rv.in .sw path,.js .sh.in .sw path{stroke-dashoffset:0}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+
+/* sections */
+section{padding:clamp(72px,10vw,120px) 0}
+.dots{background-image:radial-gradient(rgba(74,40,15,.09) 1.2px,transparent 1.3px);background-size:22px 22px}
+.sh{text-align:center;max-width:720px;margin:0 auto clamp(40px,6vw,64px)}
+.eye{display:block;font:400 clamp(28px,4vw,36px)/1 var(--script);color:var(--berbere);margin-bottom:6px}
+.sh h2,.h2{font-size:clamp(34px,5vw,52px);font-weight:800}
+.sh .sw{width:170px;height:16px;margin:14px auto 0;overflow:visible}
+.sh p{color:var(--muted);margin-top:16px;font-size:18px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.card{grid-column:span 12;position:relative;border-radius:var(--r);padding:30px;border:1.5px solid var(--bd);background:linear-gradient(140deg,var(--tint) 0%,#fff 120%);color:var(--tx);text-decoration:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;overflow:hidden;display:flex;flex-direction:column;min-height:280px}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 50px -18px var(--bd)}
+.card .ic{width:84px;height:84px;margin-bottom:auto;color:var(--hd)}
+.card h3{font-size:24px;color:var(--hd);margin:28px 0 8px}
+.card p{font-size:16.5px;max-width:52ch}
+.card .tag{position:absolute;top:26px;right:26px;font:700 13px/1 var(--eth);color:var(--hd);opacity:.55}
+.c1{--tint:#FFF1EB;--bd:#F6C9B8;--hd:#7A2410;--tx:#9B4428}
+.c2{--tint:#EEF7EE;--bd:#BFDDBF;--hd:#1F4D24;--tx:#3D6E43}
+.c3{--tint:#FFF8E3;--bd:#F2DC9B;--hd:#6B4A00;--tx:#87661A}
+.c4{--tint:#F6EFEA;--bd:#DCC7B8;--hd:#3B2316;--tx:#6E4E3B}
+.c5{--tint:#FFF0F3;--bd:#F3C6D1;--hd:#7A1F3D;--tx:#9C4560}
+.c6{--tint:#EDF3FB;--bd:#C2D4EC;--hd:#1E3A66;--tx:#466285}
+.c7{--tint:#EEF7F6;--bd:#BFE0DC;--hd:#174F4A;--tx:#3C6E69}
+@media(min-width:640px) and (max-width:899px){.card{grid-column:span 6}}
+@media(min-width:900px){.s4{grid-column:span 4}.s5{grid-column:span 5}.s7{grid-column:span 7}.s12{grid-column:span 12;flex-direction:row;align-items:center;gap:36px;min-height:0;padding:36px 44px}
+.s12 .ic{margin:0;flex:none;width:96px;height:96px}.s12 h3{margin:0 0 8px;font-size:26px}.s12 p{max-width:64ch}}
+
+/* menu */
+.menu{background:linear-gradient(180deg,#FFFCF7,#FFF5E9)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.pk{border-radius:var(--r);border:1.5px solid var(--bd);background:var(--tint);padding:12px;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.pk:hover{transform:translateY(-6px);box-shadow:0 22px 50px -18px var(--bd)}
+.pk .art{border-radius:16px;aspect-ratio:16/11;overflow:hidden;background:linear-gradient(120deg,var(--tint),#fff,var(--tint));background-size:200% 100%;animation:shim 1.6s linear infinite;transform:translateZ(0)}
+.pk .art img{width:100%;height:100%;object-fit:cover;border-radius:inherit;transition:opacity .8s ease,transform 1.2s cubic-bezier(.2,.7,.2,1),filter .8s ease}
+.js .pk .art img{opacity:0;transform:scale(1.04);filter:blur(6px)}
+.js .pk .art img.ld{opacity:1;transform:none;filter:none}
+.pk .art.done{animation:none;background:var(--tint)}
+.pk:hover .art img.ld{transform:scale(1.06)}
+@keyframes shim{to{background-position:-200% 0}}
+.pk .bd{padding:18px 14px 8px;display:flex;flex-direction:column;flex:1;color:var(--tx)}
+.pk h3{font-size:25px;color:var(--hd)}
+.pk .cat{font-weight:700;font-size:14.5px;color:var(--hd);opacity:.8;margin:4px 0 12px}
+.pk ul{margin:14px 0 18px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.pk li{font-size:14px;font-weight:600;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid var(--bd);color:var(--hd)}
+.pk .pr{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:6px}
+.pk .pr b{font:800 18px/1.2 var(--disp);color:var(--hd)}
+.pk .ask{min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--bd);background:#fff;color:var(--hd);font:700 15px/1 var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s}
+.pk .ask:hover{background:var(--tint)}
+.pk .ask svg{width:16px;height:16px}
+.vegan{display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px;color:var(--muted);text-align:center}
+.vegan b{color:var(--green)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:26px;position:relative;counter-reset:s}
+.st{text-align:center;position:relative}
+.st .dot{width:92px;height:92px;margin:0 auto 18px;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;box-shadow:0 12px 30px -14px rgba(74,40,15,.3);position:relative;z-index:1}
+.st .dot svg{width:44px;height:44px;color:var(--berbere)}
+.st h3{font-size:21px;margin-bottom:8px}
+.st p{color:var(--muted);font-size:16.5px;max-width:30ch;margin-inline:auto}
+@media(min-width:1000px){.steps::before{content:"";position:absolute;top:46px;left:12%;right:12%;border-top:2.5px dashed #E9CDB0}}
+
+/* story */
+.story{background:linear-gradient(135deg,#FFF6EA 0%,#FDEBD5 100%);overflow:hidden}
+.two{display:grid;gap:48px;align-items:center}
+@media(min-width:960px){.two{grid-template-columns:1fr 1fr}}
+.story .eye{text-align:left}
+.story h2{margin-bottom:22px}
+.story p{color:var(--muted);font-size:18px;margin-top:16px;max-width:56ch}
+.story .am{font:700 clamp(54px,8vw,84px)/1 var(--eth);color:var(--berbere);opacity:.16;margin-bottom:-18px}
+.platter{position:relative;max-width:520px;margin-inline:auto;width:100%}
+.fam{margin:0;position:relative;width:100%;max-width:640px;margin-inline:auto}
+.fam img{width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-composite:intersect;transition:opacity 1.2s ease}
+.js .fam img{opacity:0}.js .fam img.ld{opacity:1}
+@media(min-width:960px){.fam{max-width:none}}
+.platter::before{content:"";position:absolute;left:8%;right:8%;bottom:-4%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(74,40,15,.32),transparent);filter:blur(6px);z-index:0}
+.platter .pl{position:relative;z-index:1;width:100%;height:auto;aspect-ratio:1;border-radius:50%;animation:spin 120s linear infinite;will-change:transform;transition:opacity 1s ease}
+.js .platter .pl{opacity:0}.js .platter .pl.ld{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* welcome band */
+.buna{background:#2E2F32;color:#F3EBE2;overflow:hidden}
+.buna .eye{text-align:left;color:#F5C518}
+.buna .h2{color:#fff;margin-bottom:18px}
+.buna p{color:#CFC6BC;font-size:18px;max-width:52ch}
+.jb{max-width:460px;margin-inline:auto;width:100%}
+.jb img{width:100%;height:auto;transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.js .jb img{opacity:0;transform:translateY(16px)}
+.js .jb img.ld{opacity:1;transform:none}
+.chips{list-style:none;padding:0;margin:22px 0 28px;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:15px;color:#F3EBE2}
+@media(max-width:959px){.buna .two{gap:20px}.jb{max-width:340px}}
+
+/* contact */
+.contact{padding-bottom:clamp(72px,10vw,120px)}
+.cbox{border-radius:30px;background:linear-gradient(140deg,#FFF1EB,#FFF8E3);border:1.5px solid #F6D8C4;padding:clamp(24px,5vw,56px);display:grid;gap:40px;position:relative;overflow:hidden}
+@media(min-width:980px){.cbox{grid-template-columns:.9fr 1.1fr}}
+.cbox .eye{text-align:left}
+.cbox h2 .w{position:relative;display:inline-block}
+.cbox h2 .w svg{position:absolute;left:0;right:0;bottom:-10px;width:100%;height:14px;overflow:visible}
+.cbox>div>p{color:var(--muted);margin:18px 0 22px;font-size:18px}
+.links{display:grid;gap:10px}
+.links a,.links div{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;padding:10px 14px;background:#fff;border-radius:14px;border:1px solid #F3DCCB;width:fit-content;max-width:100%}
+.links svg{width:20px;height:20px;color:var(--berbere);flex:none}
+form{background:#fff;border-radius:22px;padding:clamp(20px,3vw,32px);box-shadow:0 24px 60px -24px rgba(74,40,15,.3);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form h3{grid-column:1/-1;font-size:24px}
+.f{display:grid;gap:6px;grid-column:span 2}
+@media(min-width:560px){.f.h{grid-column:span 1}}
+label{font-weight:700;font-size:14.5px}
+input,select,textarea{font:16px/1.4 var(--body);color:var(--ink);background:#FFFCF7;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--berbere);box-shadow:0 0 0 4px rgba(200,70,31,.14)}
+textarea{min-height:110px;resize:vertical}
+form .btn{grid-column:1/-1;width:100%;margin-top:4px}
+.msg{grid-column:1/-1;font-size:15px;border-radius:12px;padding:12px 14px;display:none}
+.msg.ok{display:block;background:#EEF7EE;color:#1F4D24}
+.msg.err{display:block;background:#FFF1EB;color:#7A2410}
+
+/* footer */
+footer{background:var(--coffee);color:#E9D8C6}
+.fg{display:grid;gap:36px;padding:56px 0 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+footer .logo{--lm:#F6E3C2;--lc:#A8D5A2}footer .logo .ml{height:64px}
+footer h4{font:700 16px/1 var(--disp);color:#fff;margin:6px 0 16px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer a{text-decoration:none;opacity:.85}
+footer a:hover{opacity:1;color:#F5C518}
+footer p{opacity:.8;margin-top:14px;max-width:34ch}
+.fb{border-top:1px solid rgba(255,255,255,.12);padding:20px 0 28px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:14.5px;opacity:.75}
+
+/* FAQ */
+.faq{background:linear-gradient(180deg,#FFFCF7,#FFF5E9)}
+.qa{max-width:820px;margin-inline:auto;display:grid;gap:12px}
+.qa details{background:#fff;border:1.5px solid var(--line);border-radius:18px;transition:border-color .3s,box-shadow .3s;overflow:hidden}
+.qa details[open]{border-color:#F2CDB9;box-shadow:0 18px 40px -26px rgba(74,40,15,.4)}
+.qa summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 22px;font:500 clamp(18px,2.2vw,21px)/1.3 "Playfair Display",Georgia,serif;color:var(--ink);border-radius:18px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:focus-visible{outline-offset:-3px}
+.qa summary i{flex:none;width:34px;height:34px;border-radius:50%;background:#FFF1EB;position:relative;transition:background .3s}
+.qa summary i::before,.qa summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:var(--berbere);border-radius:2px;transition:transform .35s,background .3s}
+.qa summary i::after{transform:rotate(90deg)}
+.qa details[open] summary i{background:var(--berbere)}
+.qa details[open] summary i::before,.qa details[open] summary i::after{background:#fff}
+.qa details[open] summary i::after{transform:rotate(0)}
+.qa .ans{padding:0 22px 22px;color:var(--muted);font-size:17px}
+.qa .ans p{max-width:64ch}
+.faq .more{text-align:center;margin-top:30px;color:var(--muted)}
+.faq .more a{color:var(--berbere);font-weight:700}
+
+/* quote form: field errors and thank-you */
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.f .er{font-size:13.5px;color:#A63614;display:none}
+.f.bad .er{display:block}
+.f.bad input,.f.bad select{border-color:#D9643C;background:#FFF6F2}
+.thx{grid-column:1/-1;text-align:center;padding:26px 8px 14px;display:none}
+form.sent>*:not(.thx){display:none}
+form.sent .thx{display:block;animation:fdin .6s cubic-bezier(.2,.7,.2,1)}
+.thx .ck{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:#EEF7EE;color:var(--green);display:grid;place-items:center}
+.thx .ck svg{width:38px;height:38px}
+.thx .ck path{stroke-dasharray:1;stroke-dashoffset:1}
+form.sent .thx .ck path{animation:draw .7s .25s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.thx h3{font-size:clamp(24px,3vw,30px);margin-bottom:10px}
+.thx p{color:var(--muted);max-width:40ch;margin:0 auto}
+.thx .pv{font-size:14px;margin-top:14px;padding:10px 14px;border-radius:12px;background:#FFF8E3;color:#6B4A00;display:inline-block}
+.thx .again{margin-top:20px;background:none;border:0;color:var(--berbere);font:700 15.5px/1 var(--body);cursor:pointer;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+form .btn[disabled]{opacity:.7;cursor:wait;transform:none}
+
+/* call bar on phones */
+.cbar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,252,247,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -12px 30px -20px rgba(74,40,15,.45);transform:translateY(115%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
+.cb-on .cbar{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.cbar .btn{flex:1;min-height:46px;padding:10px 12px;font-size:15.5px;gap:8px}
+.cbar .btn svg{width:17px;height:17px}
+.cbar .btn:hover svg{transform:none}
+.cbar .fdb{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid #F2CDB9;background:#FFF6EF;color:var(--berbere);display:grid;place-items:center;cursor:pointer}
+.cbar .fdb svg{width:22px;height:22px}
+.open .cbar{transform:translateY(115%)}
+@media(min-width:980px){.cbar{display:none}}
+
+/* demo front desk chat */
+.fd-fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:70;width:60px;height:60px;border-radius:50%;border:0;background:var(--berbere);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 32px -8px rgba(200,70,31,.6);transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .3s,background .2s}
+.fd-fab:hover{background:var(--berbere-d);transform:scale(1.06)}
+.fd-fab svg{width:28px;height:28px;grid-area:1/1;transition:transform .35s,opacity .25s}
+.fd-fab .x2{opacity:0;transform:rotate(-90deg) scale(.6)}
+.fd-on .fd-fab .c2{opacity:0;transform:rotate(90deg) scale(.6)}
+.fd-on .fd-fab .x2{opacity:1;transform:none}
+.fd-tip{position:fixed;right:92px;bottom:32px;z-index:70;background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:15px;padding:10px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 14px 34px -14px rgba(74,40,15,.45);opacity:0;transform:translateY(8px);transition:.45s cubic-bezier(.2,.7,.2,1);pointer-events:none;white-space:nowrap}
+.fd-tip.on{opacity:1;transform:none}
+.fd{position:fixed;right:20px;bottom:96px;z-index:75;width:min(390px,calc(100vw - 32px));height:min(620px,calc(100vh - 124px));background:#FFFCF7;border-radius:24px;box-shadow:0 30px 70px -18px rgba(42,23,13,.55);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(16px) scale(.98);transform-origin:bottom right;visibility:hidden;transition:opacity .28s,transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
+.fd-on .fd{opacity:1;transform:none;visibility:visible;transition:opacity .28s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.fd-hd{background:var(--coffee);color:#F6E7D4;padding:14px 12px 14px 16px;padding-top:calc(14px + env(safe-area-inset-top));display:flex;align-items:center;gap:12px;flex:none}
+.fd-av{width:42px;height:42px;border-radius:50%;background:#9B1C1C;color:#F5C518;display:grid;place-items:center;flex:none;font:700 20px/1 var(--eth);box-shadow:inset 0 0 0 2px rgba(245,197,24,.35)}
+.fd-hd b{display:block;font:700 16px/1.2 var(--disp);color:#fff}
+.fd-hd small{font-size:12.5px;color:#D9C6B2;display:flex;align-items:center;gap:6px;margin-top:3px}
+.fd-hd small::before{content:"";width:7px;height:7px;border-radius:50%;background:#F5C518;flex:none}
+.fd-x{margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.fd-x svg{width:16px;height:16px}
+.fd-msgs{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.fd-m{max-width:86%;padding:10px 14px;border-radius:18px;font-size:15.5px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere;animation:fdin .35s cubic-bezier(.2,.7,.2,1)}
+.fd-m.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
+.fd-m.me{background:var(--berbere);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+@keyframes fdin{from{opacity:0;transform:translateY(8px)}}
+.fd-chips{display:flex;flex-wrap:wrap;gap:7px;animation:fdin .35s cubic-bezier(.2,.7,.2,1)}
+.fd-chip{border:1.5px solid #F2CDB9;background:#FFF6EF;color:#7A2410;border-radius:999px;padding:8px 13px;font:600 14px/1.2 var(--body);cursor:pointer;min-height:38px;text-align:left}
+.fd-chip:hover{background:#FFEBDD}
+.fd-chip.go{background:var(--berbere);border-color:var(--berbere);color:#fff}
+.fd-dots{display:flex;gap:4px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:18px;border-bottom-left-radius:6px;align-self:flex-start}
+.fd-dots i{width:7px;height:7px;border-radius:50%;background:#B9A595;animation:fdb 1s infinite}
+.fd-dots i:nth-child(2){animation-delay:.15s}.fd-dots i:nth-child(3){animation-delay:.3s}
+@keyframes fdb{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.fd-f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:#fff;margin:0;border-radius:0;box-shadow:none;flex:none}
+.fd-f input{flex:1;height:46px;min-height:0;border-radius:999px;padding:0 16px;background:#FFFCF7;font-size:16px}
+.fd-send{width:46px;height:46px;border-radius:50%;border:0;background:var(--berbere);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.fd-send svg{width:18px;height:18px}
+.fd-fine{font-size:11.5px;line-height:1.4;color:var(--muted);text-align:center;padding:0 14px calc(10px + env(safe-area-inset-bottom));background:#fff;flex:none}
+.open .fd-fab,.open .fd-tip{opacity:0;pointer-events:none}
+@media(max-width:979px){.fd-tip{display:none}.cb-on .fd-fab{opacity:0;transform:scale(.6);pointer-events:none}}
+@media(max-width:979px){.fd{right:12px;bottom:calc(88px + env(safe-area-inset-bottom));width:min(88vw,360px);height:min(60vh,520px);height:min(60dvh,520px);max-height:calc(100dvh - 120px);border-radius:22px}.fd-hd{padding-top:14px}.fd-fine{padding-bottom:10px}.fd-m{font-size:15px}}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .ch,.js .rv{opacity:1;filter:none;transform:none}
+  .js .scr{clip-path:none}
+  .js .sw path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Martha Catering home"><svg class="ml" viewBox="0 0 300 165" aria-hidden="true"><use href="#mlogo"/></svg></a>
+    <ul class="pill">
+      <li><a href="#top">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#story">Our story</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn b1 cta" href="#contact">Get a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <button class="tog" id="tog" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<nav class="mnav" id="mnav" aria-label="Mobile menu">
+  <button class="mclose st8" id="mclose" style="--i:0" aria-label="Close menu"></button>
+  <ul>
+    <li class="st8" style="--i:1"><a href="#menu">Menu</a></li>
+    <li class="st8" style="--i:2"><a href="#services">Services</a></li>
+    <li class="st8" style="--i:3"><a href="#story">Our story</a></li>
+    <li class="st8" style="--i:4"><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="mcta st8" style="--i:5" href="#contact">Get a quote</a>
+  <p class="mfoot st8" style="--i:6"><b>ማርታ</b>Ethiopian feasts made for sharing.</p>
+</nav>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+    <symbol id="mlogo" viewBox="0 0 300 165"><text x="152" y="76" text-anchor="middle" font-family="Yellowtail,cursive" font-size="88" style="fill:var(--lm,#9B1C1C)">Martha</text><path d="M78 88q92-16 186 12" fill="none" stroke-width="2.6" stroke-linecap="round" style="stroke:var(--lm,#9B1C1C)"/><path d="M12 109h52M236 109h52" stroke="#C9962B" stroke-width="2.2" stroke-linecap="round"/><text x="150" y="121" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="38" style="fill:var(--lc,#1F5A2A)">Catering</text><path d="M28 128q122 40 244 0q-122 26-244 0z" fill="#2E7D32"/><path d="M36 135q114 38 228 0q-114 25-228 0z" fill="#F2C230"/><path d="M44 142q106 36 212 0q-106 24-212 0z" fill="#C62828"/><g fill="#C9962B" transform="translate(0 6)"><g transform="rotate(-38 150 140)"><ellipse cx="150" cy="122" rx="6.2" ry="8.2"/><rect x="148.6" y="128" width="2.8" height="26" rx="1.4"/></g><g transform="rotate(38 150 140)"><path d="M144.6 113h1.6v10h1.4v-10h1.6v10h1.4v-10h1.6v10h1.4v-10h1.6v11.5q0 4.5-4 5.5v24.5h-2.8V130q-4-1-4-5.5z"/></g></g></symbol>
+    <path id="arcTop" d="M15 50a35 35 0 0 1 70 0"/>
+    <path id="arcBot" d="M7.5 50a42.5 42.5 0 0 0 85 0"/>
+    <symbol id="badge" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#B0391A"/><circle cx="50" cy="50" r="47.6" fill="none" stroke="#F6E3C2" stroke-width=".9" opacity=".55"/><circle cx="50" cy="50" r="30.5" fill="#F6E3C2"/><circle cx="50" cy="50" r="28.6" fill="#3A1A0E"/><g fill="none" stroke="#F6E3C2" stroke-linecap="round" stroke-linejoin="round" transform="translate(27.2 26.2) scale(.95)"><path d="M24 5.5 9 25h30z" stroke-width="2.6"/><path d="M8 25q16 6 32 0l-2.5 8q-13.5 4-27 0z" stroke-width="2.6"/><path d="M19 34.5h10M17 44h14l-3-9.5h-8z" stroke-width="2.6"/><path d="M15 19h18M12.5 22.5h23" stroke-width="1.4" opacity=".6"/></g><circle cx="50" cy="30.4" r="2.6" fill="#F3C76B"/><text font-family="Plus Jakarta Sans,system-ui,sans-serif" font-weight="800" font-size="15.5" letter-spacing="2.6" fill="#FFF6EA"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">MARTHA</textPath></text><text font-family="Plus Jakarta Sans,system-ui,sans-serif" font-weight="800" font-size="9.2" letter-spacing="2.2" fill="#FFF6EA"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">CATERING</textPath></text><circle cx="11.5" cy="50" r="2.1" fill="#F6E3C2"/><circle cx="88.5" cy="50" r="2.1" fill="#F6E3C2"/></symbol>
+        <pattern id="eyes" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#C9A46A" opacity=".55"/><circle cx="5.5" cy="5" r=".8" fill="#C9A46A" opacity=".45"/></pattern>
+        <pattern id="weave" width="20" height="14" patternUnits="userSpaceOnUse"><rect width="20" height="14" fill="#DDBB82"/><rect y="0" width="20" height="3" fill="#C8461F"/><rect y="7" width="20" height="2.5" fill="#2E6B34"/><path d="M0 12 5 9.5 10 12 15 9.5 20 12" stroke="#E8A317" stroke-width="1.6" fill="none"/></pattern>
+        <pattern id="weave2" width="20" height="14" patternUnits="userSpaceOnUse"><rect width="20" height="14" fill="#E6C893"/><rect y="0" width="20" height="3" fill="#6B2A5C"/><rect y="7" width="20" height="2.5" fill="#E8A317"/><path d="M0 12 5 9.5 10 12 15 9.5 20 12" stroke="#C8461F" stroke-width="1.6" fill="none"/></pattern>
+        <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFCF7" stop-opacity="0"/><stop offset="1" stop-color="#FFFCF7"/></linearGradient>
+        <radialGradient id="sun"><stop offset="0" stop-color="#FFD66B"/><stop offset="1" stop-color="#FFD66B" stop-opacity="0"/></radialGradient>
+        <g id="mesob">
+          <path d="M28 200h64l-10-46H38z" fill="url(#weave)"/>
+          <rect x="44" y="138" width="32" height="18" rx="4" fill="#B98F55"/>
+          <path d="M8 142q52 26 104 0l-6-30q-46-12-92 0z" fill="url(#weave)"/>
+          <path d="M12 112q48-14 96 0L64 20q-4-7-8 0z" fill="url(#weave2)"/>
+          <circle cx="60" cy="16" r="7" fill="#C8461F"/>
+          <path d="M12 112q48-14 96 0" stroke="#8A5E2C" stroke-width="2" fill="none" opacity=".5"/>
+        </g>
+        <g id="adey"><g fill="#F5C518"><ellipse cx="0" cy="-9" rx="3.4" ry="8"/><ellipse cx="0" cy="9" rx="3.4" ry="8"/><ellipse cx="-9" cy="0" rx="8" ry="3.4"/><ellipse cx="9" cy="0" rx="8" ry="3.4"/><ellipse cx="6.5" cy="6.5" rx="3.2" ry="7.5" transform="rotate(-45 6.5 6.5)"/><ellipse cx="-6.5" cy="-6.5" rx="3.2" ry="7.5" transform="rotate(-45 -6.5 -6.5)"/><ellipse cx="6.5" cy="-6.5" rx="3.2" ry="7.5" transform="rotate(45 6.5 -6.5)"/><ellipse cx="-6.5" cy="6.5" rx="3.2" ry="7.5" transform="rotate(45 -6.5 6.5)"/></g><circle r="4.5" fill="#7A4A12"/></g>
+        <g id="jebena">
+          <ellipse cx="70" cy="192" rx="52" ry="11" fill="#A0784A"/>
+          <ellipse cx="70" cy="188" rx="40" ry="7" fill="#C49A62"/>
+          <path d="M53 70q-34 14-24 64" stroke="#2B1A12" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M108 128q28-12 26-42l-9 1q-1 22-22 30z" fill="#2B1A12"/>
+          <circle cx="70" cy="138" r="50" fill="#2B1A12"/>
+          <path d="M58 96 54 44q16-7 32 0l-4 52z" fill="#2B1A12"/>
+          <ellipse cx="70" cy="43" rx="18" ry="5" fill="#3D2619"/>
+          <path d="M60 42q10-22 20 0z" fill="#D9B77E"/>
+          <path d="M38 118q10-24 34-28" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".16"/>
+          <path d="M24 140h92" stroke="#E8A317" stroke-width="3" opacity=".7"/>
+          <path d="M28 150h84" stroke="#C8461F" stroke-width="2" opacity=".6"/>
+        </g>
+        <g id="cup"><path d="M0 0h26l-4 22H4z" fill="#fff"/><path d="M0 0h26" stroke="#E8A317" stroke-width="3"/><ellipse cx="13" cy="1.5" rx="11" ry="2.5" fill="#5B3420"/></g>
+  </defs></svg>
+  <div class="hi wrap">
+    <h1><span class="l1 split">Ethiopian feasts made for</span>
+      <span class="scr">Sharing<svg class="sw" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#F5C518"/><stop offset="1" stop-color="#E86A1F"/></linearGradient></defs><path pathLength="1" d="M4 14 C 80 4, 200 2, 296 10" stroke="url(#g1)" stroke-width="6" stroke-linecap="round" fill="none"/></svg><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0z" fill="currentColor"/></svg></span>
+    </h1>
+    <p class="lead rv" style="--d:1.4s">Injera, slow-cooked wats and vegan fasting platters, served at weddings, offices and family gatherings across <span class="ph">your city and nearby areas</span>.</p>
+    <div class="acts rv" style="--d:1.6s">
+      <a class="btn b2" href="#menu">See the menu</a>
+      <a class="btn b1" href="#contact">Get a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="dots">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="eye">Our services</span>
+      <h2>What we cook up</h2>
+      <svg class="sw" viewBox="0 0 170 16" aria-hidden="true"><path pathLength="1" d="M4 11 C 50 3, 120 2, 166 8" stroke="url(#g1)" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+      <p>From a hundred wedding guests to a team lunch for twelve, every order is cooked fresh and served the Ethiopian way: together, around one table.</p>
+    </div>
+    <div class="bento">
+      <a class="card c1 s5 rv" href="#contact" data-type="Wedding or celebration">
+        <span class="tag">ሰርግ</span>
+        <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="38" r="14"/><circle cx="40" cy="38" r="14"/><path d="M28 14l4-6 4 6-4 6z" fill="currentColor" opacity=".25"/><path d="M28 14l4-6 4 6-4 6z"/><path d="M50 12v6M47 15h6" opacity=".7"/></svg>
+        <h3>Weddings & celebrations</h3>
+        <p>Full buffets for weddings, engagements, melse and anniversaries, with servers who keep the injera coming.</p>
+      </a>
+      <a class="card c3 s7 rv" style="--d:.1s" href="#contact" data-type="Holiday or community event">
+        <span class="tag">በዓል</span>
+        <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="26" r="6"/><path d="M32 6v8M32 38v8M12 26h8M44 26h8M18 12l6 6M40 34l6 6M46 12l-6 6M24 34l-6 6"/><path d="M32 46v12M32 52q-8-2-10-8M32 54q8-2 10-8"/></svg>
+        <h3>Holidays & community events</h3>
+        <p>Enkutatash, Meskel, Genna, Fasika and every gathering in between. Large trays for church halls, community centers and family homes.</p>
+      </a>
+      <a class="card c5 s4 rv" href="#contact" data-type="Birthday">
+        <span class="tag">ልደት</span>
+        <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="34" width="44" height="20" rx="4"/><path d="M10 42q5 4 11 0t11 0 11 0 11 0"/><path d="M22 34v-8M32 34v-8M42 34v-8"/><path d="M22 18q-3 3 0 5 3-2 0-5zM32 16q-3 3 0 5 3-2 0-5zM42 18q-3 3 0 5 3-2 0-5z" fill="currentColor" opacity=".3"/><path d="M6 58h52" opacity=".5"/></svg>
+        <h3>Birthdays</h3>
+        <p>From a first birthday to a milestone fiftieth, with trays sized for the party and a spread everyone can share.</p>
+      </a>
+      <a class="card c6 s4 rv" style="--d:.1s" href="#contact" data-type="Graduation">
+        <span class="tag">ምረቃ</span>
+        <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 24 32 12l28 12-28 12z"/><path d="M16 30v12q16 10 32 0V30"/><path d="M54 27v14"/><circle cx="54" cy="44" r="3" fill="currentColor" opacity=".3"/></svg>
+        <h3>Graduations</h3>
+        <p>Celebrate the big day at home, in a hall or in the backyard. Drop-off trays or a served buffet for family and friends.</p>
+      </a>
+      <a class="card c7 s4 rv" style="--d:.2s" href="#contact" data-type="Baptism (Kristina)">
+        <span class="tag">ክርስትና</span>
+        <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 34q8-14 22-12 6 1 10-4 4 2 4 8l8 2-8 4q-2 12-16 14-12 1-20-12z"/><path d="M24 30q6-8 14-6" opacity=".6"/><circle cx="46" cy="24" r="1.4" fill="currentColor"/><path d="M20 52q2 4 0 6M30 50q2 4 0 6M40 52q2 4 0 6" opacity=".6"/></svg>
+        <h3>Baptisms</h3>
+        <p>Kristina celebrations for the whole family, with a warm, generous feast to welcome every guest.</p>
+      </a>
+      <a class="card c2 s12 rv" style="--d:.1s" href="#contact" data-type="Corporate or office">
+        <span class="tag">ቢሮ</span>
+        <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 46h48"/><path d="M12 46a20 20 0 0 1 40 0"/><path d="M32 20v-4"/><circle cx="32" cy="13" r="3"/><path d="M6 52h52" opacity=".5"/><path d="M22 34q4-6 10-7" opacity=".6"/></svg>
+        <div>
+          <h3>Corporate & office catering</h3>
+          <p>Team lunches, meetings and company events. Boxed meals or a hot buffet, set up on time with plates, napkins and clear labels for vegan and gluten-conscious guests.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="eye">The Martha table</span>
+      <h2>Packages for every crowd</h2>
+      <svg class="sw" viewBox="0 0 170 16" aria-hidden="true"><path pathLength="1" d="M4 11 C 50 3, 120 2, 166 8" stroke="url(#g1)" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+      <p>Each package comes with fresh injera. Mix and match dishes, and tell us about allergies when you ask for a quote.</p>
+    </div>
+    <div class="grid3">
+      <article class="pk c2 rv">
+        <div class="art"><img src="images/fasting-combo.webp" width="900" height="892" alt="Ethiopian fasting combo on injera with lentils, greens, cabbage, beets and salad" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
+        <div class="bd">
+          <h3>Yetsom Beyaynetu</h3>
+          <span class="cat eth">የጾም በየዓይነቱ · Fasting platter</span>
+          <p>A colorful spread of plant-based stews. Ethiopian fasting food is naturally vegan, so it suits everyone at the table.</p>
+          <ul><li>Misir wat</li><li>Kik alicha</li><li>Shiro</li><li>Gomen</li><li>Atkilt</li></ul>
+          <div class="pr"><b class="ph">Price on request</b><button class="ask" data-type="Fasting platter (vegan)">Ask about this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+      </article>
+      <article class="pk c1 rv" style="--d:.1s">
+        <div class="art"><img src="images/feast-platter.webp" width="900" height="738" alt="Traditional platter with rolled injera, ayib and small pots of stew and tibs" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
+        <div class="bd">
+          <h3>The Feast</h3>
+          <span class="cat">Meat lovers' platter</span>
+          <p>Slow-simmered doro wat with eggs, spicy key wat and sizzling tibs, balanced with ayib and greens.</p>
+          <ul><li>Doro wat</li><li>Key wat</li><li>Tibs</li><li>Ayib</li><li>Gomen</li></ul>
+          <div class="pr"><b class="ph">Price on request</b><button class="ask" data-type="Meat feast">Ask about this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+      </article>
+      <article class="pk c3 rv" style="--d:.2s">
+        <div class="art"><img src="images/buffet-line.webp" width="900" height="1118" alt="Catering buffet line with gold chafing dishes of stews and bowls of sides" loading="lazy" decoding="async" style="object-position:50% 45%"></div>
+        <div class="bd">
+          <h3>Martha's Mix</h3>
+          <span class="cat">Buffet for any crowd</span>
+          <p>Our go-to for big events: a full buffet line with fasting and meat dishes side by side, so every guest finds a favorite.</p>
+          <ul><li>Doro wat</li><li>Tibs</li><li>Misir wat</li><li>Shiro</li><li>Salad</li></ul>
+          <div class="pr"><b class="ph">Price on request</b><button class="ask" data-type="Martha's Mix">Ask about this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+      </article>
+    </div>
+    <p class="vegan rv"><b>New to Ethiopian food?</b> Injera is a soft, spongy flatbread. Tear a piece, scoop up the stew, and skip the fork.</p>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how" class="dots">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="eye">How it works</span>
+      <h2>From first message to last bite</h2>
+      <svg class="sw" viewBox="0 0 170 16" aria-hidden="true"><path pathLength="1" d="M4 11 C 50 3, 120 2, 166 8" stroke="url(#g1)" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+    </div>
+    <div class="steps">
+      <div class="st rv"><div class="dot"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h32v22H20l-8 7v-7H8z"/><path d="M15 18h18M15 24h11"/></svg></div><h3>Tell us about your event</h3><p>Share the date, the guest count and the kind of gathering.</p></div>
+      <div class="st rv" style="--d:.1s"><div class="dot"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="7" width="28" height="35" rx="4"/><path d="M17 16h14M17 23h14M17 30h8"/></svg></div><h3>Plan the menu</h3><p>Pick a package or build your own, with vegan and mild options.</p></div>
+      <div class="st rv" style="--d:.2s"><div class="dot"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26h32v6a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z"/><path d="M4 26h40"/><path d="M18 18q-3-4 0-8M26 18q3-4 0-8M34 18q-3-4 0-8"/></svg></div><h3>We cook it fresh</h3><p>Everything is made in the days before your event, never frozen.</p></div>
+      <div class="st rv" style="--d:.3s"><div class="dot"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32h36"/><path d="M10 32a14 14 0 0 1 28 0"/><path d="M24 18v-3"/><path d="M14 40h20"/><path d="M38 10l2 2 4-4"/></svg></div><h3>We set up and serve</h3><p>We arrive early, serve your guests and leave the space clean.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="story">
+  <div class="wrap two">
+    <div class="rv">
+      <div class="am" aria-hidden="true">ጉርሻ</div>
+      <span class="eye">Our story</span>
+      <h2 class="h2">Every plate is a gursha</h2>
+      <p>In Ethiopia, a gursha is a bite of food you feed someone by hand. It's a small gesture that says "you're family." We cook every event in that spirit, with the recipes and generosity of an Ethiopian home kitchen.</p>
+      <p class="ph">Martha's own story goes here: where she learned to cook, how the business started, and the dish her guests ask for again and again.</p>
+    </div>
+    <figure class="fam rv" style="--d:.15s"><img src="images/family-feast.webp" width="1200" height="960" alt="A father in white habesha clothes feeding his wife a gursha while their two children smile, with a large injera platter on a mesob and a jebena in front" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<!-- WELCOME -->
+<section id="welcome" class="buna">
+  <div class="wrap two">
+    <div class="jb rv"><img src="images/jebena.webp" width="760" height="799" alt="A black clay jebena on a colorful woven stand, a symbol of Ethiopian hospitality" loading="lazy" decoding="async"></div>
+    <div class="rv" style="--d:.15s">
+      <span class="eye">Ethiopian hospitality</span>
+      <h2 class="h2">Every guest is treated like family</h2>
+      <p>In an Ethiopian home, nobody leaves the table hungry. We bring that same warmth to your event, from the first plate to the last.</p>
+      <ul class="chips"><li>Generous portions</li><li>Fresh injera</li><li>Vegan options</li><li>Served with care</li></ul>
+      <a class="btn b1" href="#contact">Plan your event <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ: answers in dotted gold underline are guesses for Martha to confirm or change. -->
+<section id="faq" class="faq">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="eye">Good to know</span>
+      <h2>Questions we hear a lot</h2>
+      <svg class="sw" viewBox="0 0 170 16" aria-hidden="true"><path pathLength="1" d="M4 11 C 50 3, 120 2, 166 8" stroke="url(#g1)" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+    </div>
+    <div class="qa">
+      <details class="rv"><summary>What is the smallest event you cater?<i aria-hidden="true"></i></summary><div class="ans"><p>We cook for everything from a team lunch for twelve to weddings with a hundred guests or more. <span class="ph">Our minimum order is 15 guests.</span></p></div></details>
+      <details class="rv"><summary>How far ahead should I book?<i aria-hidden="true"></i></summary><div class="ans"><p><span class="ph">For weddings and large events, book 4 to 6 weeks ahead. Smaller parties and office lunches usually need about a week.</span> Holidays like Genna, Fasika and Meskel fill up fast, so reach out early.</p></div></details>
+      <details class="rv"><summary>Where do you deliver?<i aria-hidden="true"></i></summary><div class="ans"><p><span class="ph">We deliver across the city and nearby suburbs.</span> Tell us your venue in the quote request and we'll confirm.</p></div></details>
+      <details class="rv"><summary>Do you have vegan, fasting or mild options?<i aria-hidden="true"></i></summary><div class="ans"><p>Yes. Ethiopian fasting food is naturally vegan, and every package can include it. We can also make dishes mild for kids and anyone who prefers less spice. Please list any allergies in your quote request.</p></div></details>
+      <details class="rv"><summary>How do the deposit and payment work?<i aria-hidden="true"></i></summary><div class="ans"><p><span class="ph">A deposit holds your date, and the balance is due before the event.</span> We include the details with your quote.</p></div></details>
+      <details class="rv"><summary>Do you set up and serve?<i aria-hidden="true"></i></summary><div class="ans"><p>Yes. For served events we arrive early, set up the buffet, serve your guests and leave the space clean. For smaller gatherings we can drop off trays that are ready to serve.</p></div></details>
+    </div>
+    <p class="more rv">Still wondering about something? <a href="#contact">Send us a message</a>.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="cbox rv">
+      <div>
+        <span class="eye">Say selam <span class="eth" style="font-size:.6em">ሰላም</span></span>
+        <h2 class="h2">Plan your <span class="w">feast<svg viewBox="0 0 170 16" preserveAspectRatio="none" class="sw" aria-hidden="true"><path pathLength="1" d="M4 11 C 50 3, 120 2, 166 8" stroke="url(#g1)" stroke-width="5" stroke-linecap="round" fill="none"/></svg></span></h2>
+        <p>Tell us about your event and we'll reply with a menu and a quote.</p>
+        <div class="links">
+          <a href="tel:+12155550148"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>(215) 555-0148</span></a>
+          <a href="mailto:hello@marthacatering.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>hello@marthacatering.com</span></a>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="ph">Serving your city and nearby areas</span></div>
+        </div>
+      </div>
+
+      <form id="quote" novalidate>
+        <h3>Request a quote</h3>
+        <input type="hidden" name="_subject" value="New quote request from the Martha Catering website">
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="f h"><label for="q-name">Your name</label><input id="q-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="er" id="e-name">Please add your name.</span></div>
+        <div class="f h"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="er" id="e-email">Please add an email we can reply to.</span></div>
+        <div class="f h"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="f h"><label for="q-date">Event date</label><input id="q-date" name="event_date" type="date" aria-describedby="e-date"><span class="er" id="e-date">Please pick a date that hasn't passed.</span></div>
+        <div class="f h"><label for="q-guests">Number of guests</label><input id="q-guests" name="guests" type="number" min="1" inputmode="numeric" aria-describedby="e-guests"><span class="er" id="e-guests">Please enter at least 1 guest.</span></div>
+        <div class="f h"><label for="q-type">What are you planning?</label>
+          <select id="q-type" name="event_type">
+            <option value="">Choose one</option>
+            <option>Wedding or celebration</option>
+            <option>Holiday or community event</option>
+            <option>Birthday</option>
+            <option>Graduation</option>
+            <option>Baptism (Kristina)</option>
+            <option>Corporate or office</option>
+            <option>Fasting platter (vegan)</option>
+            <option>Meat feast</option>
+            <option>Martha's Mix</option>
+            <option>Something else</option>
+          </select></div>
+        <div class="f"><label for="q-msg">Tell us more</label><textarea id="q-msg" name="message" placeholder="Location, favorite dishes, allergies, serving style..."></textarea></div>
+        <button class="btn b1" type="submit">Send request <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="msg" id="msg" role="alert"></p>
+        <div class="thx" id="thx" tabindex="-1">
+          <div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3>Thank you, <span id="thx-name">friend</span>!</h3>
+          <p>Martha will reply <span class="ph">within a day</span> with a menu and a quote for your event.</p>
+          <p class="pv" id="thx-pv" hidden>Preview only: this form isn't connected yet, so nothing was sent.</p>
+          <div><button type="button" class="again" id="again">Send another request</button></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="logo" href="#top" aria-label="Martha Catering home"><svg class="ml" viewBox="0 0 300 165" aria-hidden="true"><use href="#mlogo"/></svg></a>
+        <p>Ethiopian catering for weddings, offices, holidays and every table in between.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="#services">Services</a></li><li><a href="#menu">Menu</a></li><li><a href="#how">How it works</a></li><li><a href="#story">Our story</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#contact">Weddings</a></li><li><a href="#contact">Holidays</a></li><li><a href="#contact">Birthdays & graduations</a></li><li><a href="#contact">Baptisms</a></li><li><a href="#contact">Corporate</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+12155550148">(215) 555-0148</a></li><li><a href="mailto:hello@marthacatering.com">hello@marthacatering.com</a></li><li class="ph">Instagram: @handle</li></ul></div>
+    </div>
+    <div class="fb"><span>© <span id="yr">2026</span> Martha Catering</span><span>Powered by <a href="https://geez-labs.com" target="_blank" rel="noopener">GeezLabs</a></span></div>
+  </div>
+</footer>
+
+<!-- Phone call bar (phones only) -->
+<div class="cbar" id="cbar" aria-label="Quick contact">
+  <a class="btn b2" href="tel:+12155550148"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+  <a class="btn b1" href="#contact" id="cb-quote">Get a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <button type="button" class="fdb" id="cb-chat" aria-label="Ask our assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.8"/></svg></button>
+</div>
+
+<!-- Front desk chat, DEMO MODE: scripted answers from this page only. No server, no API key.
+     To go live later, delete this block and its script, and add GeezLabs Front Desk's one-line embed:
+     <script src="https://YOUR-WORKER.workers.dev/widget.js" data-business="martha-catering" defer></script> -->
+<div class="fd-tip" id="fd-tip" aria-hidden="true">Questions? Ask me about the menu.</div>
+<div class="fd" id="fd" role="dialog" aria-label="Chat with Martha Catering's demo assistant" aria-hidden="true">
+  <div class="fd-hd"><div class="fd-av" aria-hidden="true">ማ</div><div><b>Martha Catering</b><small>Demo assistant</small></div>
+    <button class="fd-x" id="fd-x" type="button" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="fd-msgs" id="fd-msgs" aria-live="polite"></div>
+  <form class="fd-f" id="fd-f"><input id="fd-in" type="text" maxlength="300" placeholder="Ask about the menu, events or quotes" aria-label="Message" autocomplete="off">
+    <button class="fd-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+  <div class="fd-fine">Demo assistant. It answers only from this website and isn't connected to a live AI.</div>
+</div>
+<button class="fd-fab" id="fd-fab" type="button" aria-label="Open chat" aria-expanded="false" aria-controls="fd"><svg class="c2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.8"/></svg><svg class="x2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+
+<script>
+{
+  const d = document, root = d.documentElement;
+  root.classList.add('js');
+
+  // ===== QUOTE FORM SETTING =====
+  // Where quote requests go. Martha (or you) makes a free form at formspree.io with her email,
+  // then pastes its URL here, like 'https://formspree.io/f/abcdwxyz'. Leave it empty and the
+  // form shows the thank-you message without sending anything (preview mode).
+  const FORM_ENDPOINT = '';
+  const PHONE = '(215) 555-0148', TEL = 'tel:+12155550148', EMAIL = 'hello@marthacatering.com';
+
+  // Header shadow on scroll
+  const hd = d.getElementById('hd');
+  const onScroll = () => hd.classList.toggle('on', scrollY > 20);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Mobile menu
+  const tog = d.getElementById('tog');
+  const nav = d.getElementById('mnav'), scrim = d.getElementById('scrim'), mclose = d.getElementById('mclose');
+  let y = 0;
+  const isOpen = () => d.body.classList.contains('open');
+  const setOpen = (v, back = true) => {
+    if (v === isOpen()) return;
+    if (v) { y = scrollY; d.body.style.top = -y + 'px'; d.body.classList.add('lock', 'open'); }
+    else { d.body.classList.remove('open', 'lock'); d.body.style.top = ''; scrollTo(0, y); }
+    tog.setAttribute('aria-expanded', v);
+    if (v) setTimeout(() => mclose.focus({preventScroll:true}), 80);
+    else if (back) tog.focus({preventScroll:true});
+  };
+  tog.addEventListener('click', () => setOpen(true));
+  mclose.addEventListener('click', () => setOpen(false));
+  scrim.addEventListener('click', () => setOpen(false));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    e.preventDefault(); setOpen(false, false);
+    setTimeout(() => d.querySelector(id).scrollIntoView({behavior:'smooth'}), 60);
+  }));
+  addEventListener('keydown', e => {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') setOpen(false);
+    if (e.key === 'Tab') {
+      const f = [...nav.querySelectorAll('button, a')];
+      if (e.shiftKey && d.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && d.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  if (window.matchMedia) matchMedia('(min-width:980px)').addEventListener?.('change', m => m.matches && setOpen(false, false));
+
+  // Hero letters blur in one by one
+  let i = 0;
+  d.querySelectorAll('.split').forEach(el => {
+    el.innerHTML = el.textContent.split(' ').map(w =>
+      '<span style="display:inline-block;white-space:nowrap">' + [...w].map(c => '<span class="ch" style="animation-delay:' + (0.1 + 0.035 * i++) + 's">' + c + '</span>').join('') + '</span>'
+    ).join(' ');
+  });
+
+  // Platters drawn from dish data
+  const dish = {
+    doro:'#7A1E12', key:'#9C2A12', misir:'#C1440E', gomen:'#2E6B34', shiro:'#D98E2B',
+    kik:'#E3B23C', ayib:'#FFF8EC', tibs:'#6B3A1E', salad:'#9DBF3A', atkilt:'#E9B949'
+  };
+  const plates = {
+    veg:  [['misir',-40,-34,28],['kik',34,-40,25],['gomen',46,24,27],['shiro',-6,48,26],['atkilt',-48,20,22],['salad',4,-4,20]],
+    meat: [['doro',-36,-30,30],['key',38,-36,25],['tibs',40,30,27],['ayib',-8,46,20],['gomen',-50,22,21],['doro',4,0,16]],
+    mix:  [['doro',-38,-32,27],['misir',34,-40,24],['tibs',44,26,25],['shiro',-4,48,24],['salad',-48,18,20],['ayib',4,-2,16]],
+    big:  [['doro',-42,-40,27],['misir',36,-42,25],['gomen',-48,30,24],['kik',42,34,24],['ayib',0,0,17],['shiro',-4,52,19],['tibs',4,-56,15],['salad',58,-2,15]]
+  };
+  const roll = (x, y, a) => '<g transform="translate(' + x + ' ' + y + ') rotate(' + a + ')"><rect x="-26" y="-9" width="52" height="18" rx="9" fill="#E9CFA0"/><rect x="-26" y="-9" width="52" height="18" rx="9" fill="url(#eyes)"/><path d="M-18 -9v18M-6 -9v18" stroke="#C9A46A" stroke-width="1.2" opacity=".6"/></g>';
+  const plate = list =>
+    '<circle r="110" fill="#B9BEBD"/><circle r="104" fill="#D3D7D6"/><circle r="98" fill="#E9CFA0"/><circle r="98" fill="url(#eyes)"/>' +
+    '<circle r="98" fill="none" stroke="#D6B47E" stroke-width="3"/>' +
+    list.map(([k, x, y, r]) => {
+      const c = dish[k];
+      let s = '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/>' +
+              '<circle cx="' + (x - r * .3) + '" cy="' + (y - r * .3) + '" r="' + (r * .45) + '" fill="#fff" opacity=".16"/>';
+      if (k === 'doro') s += '<ellipse cx="' + (x + r * .2) + '" cy="' + (y + r * .1) + '" rx="' + r * .32 + '" ry="' + r * .26 + '" fill="#FFF3DC"/><circle cx="' + (x + r * .2) + '" cy="' + (y + r * .1) + '" r="' + r * .14 + '" fill="#F2B233"/>';
+      if (k === 'salad') s += '<circle cx="' + (x - 6) + '" cy="' + (y + 3) + '" r="3.5" fill="#D9341F"/><circle cx="' + (x + 6) + '" cy="' + (y - 4) + '" r="3" fill="#D9341F"/>';
+      if (k === 'ayib') s += '<circle cx="' + (x - 5) + '" cy="' + (y - 4) + '" r="3" fill="#E8DCC6"/><circle cx="' + (x + 6) + '" cy="' + (y + 4) + '" r="2.6" fill="#7BA05B"/>';
+      return s;
+    }).join('') + roll(70, 70, -45) + roll(-74, -66, -45);
+  d.querySelectorAll('[data-plate]').forEach(svg => svg.innerHTML = plate(plates[svg.dataset.plate]));
+  // Photos fade in smoothly once loaded
+  d.querySelectorAll('.pk .art img, .jb img, .fam img').forEach(img => {
+    const show = () => { img.classList.add('ld'); img.parentNode.classList.add('done'); };
+    if (img.complete && img.naturalWidth) show(); else { img.addEventListener('load', show); img.addEventListener('error', show); }
+  });
+  // Reveal on scroll
+  const els = d.querySelectorAll('.rv, .sh');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+    els.forEach(el => io.observe(el));
+  } else els.forEach(el => el.classList.add('in'));
+
+  // Service cards and "Ask about this" pick the event type in the form
+  const type = d.getElementById('q-type');
+  d.querySelectorAll('[data-type]').forEach(el => el.addEventListener('click', e => {
+    type.value = el.dataset.type;
+    if (el.tagName === 'BUTTON') { e.preventDefault(); d.getElementById('contact').scrollIntoView({behavior:'smooth'}); }
+  }));
+
+  // Quote form: checks each field, then sends to Formspree (or shows the thank-you in preview mode)
+  const form = d.getElementById('quote'), msg = d.getElementById('msg'), thx = d.getElementById('thx');
+  const say = (t, ok) => { msg.textContent = t; msg.className = 'msg ' + (ok ? 'ok' : 'err'); };
+  const fName = d.getElementById('q-name'), fEmail = d.getElementById('q-email'), fDate = d.getElementById('q-date'), fGuests = d.getElementById('q-guests');
+  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  fDate.min = today;
+  const mark = (el, bad) => { el.closest('.f').classList.toggle('bad', bad); el.setAttribute('aria-invalid', bad); return bad; };
+  const checks = [
+    [fName, () => !fName.value.trim()],
+    [fEmail, () => !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(fEmail.value.trim())],
+    [fDate, () => !!fDate.value && fDate.value < today],
+    [fGuests, () => fGuests.value !== '' && !(+fGuests.value >= 1)]
+  ];
+  checks.forEach(([el]) => el.addEventListener('input', () => { if (el.closest('.f').classList.contains('bad')) mark(el, checks.find(c => c[0] === el)[1]()); }));
+  const done = (name, sent) => {
+    d.getElementById('thx-name').textContent = name.split(' ')[0];
+    d.getElementById('thx-pv').hidden = sent;
+    msg.className = 'msg'; form.classList.add('sent');
+    setTimeout(() => thx.focus({preventScroll:true}), 50);
+    form.scrollIntoView({behavior:'smooth', block:'center'});
+  };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    msg.className = 'msg';
+    const bad = checks.filter(([el, t]) => mark(el, t()));
+    if (bad.length) { bad[0][0].focus(); return; }
+    const name = fName.value.trim();
+    if (!FORM_ENDPOINT) { done(name, false); return; }
+    const btn = form.querySelector('button[type=submit]'), label = btn.innerHTML;
+    btn.disabled = true; btn.textContent = 'Sending...';
+    try {
+      const r = await fetch(FORM_ENDPOINT, {method:'POST', body:new FormData(form), headers:{Accept:'application/json'}});
+      if (!r.ok) throw 0;
+      done(name, true); form.reset();
+    } catch (_) { say('Sorry, that didn\'t go through. Please call ' + PHONE + ' or email ' + EMAIL + '.', false); }
+    btn.disabled = false; btn.innerHTML = label;
+  });
+  d.getElementById('again').addEventListener('click', () => { form.classList.remove('sent'); form.reset(); fName.focus(); });
+
+  // FAQ: smooth open and close
+  const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  d.querySelectorAll('.qa details').forEach(det => {
+    const sum = det.querySelector('summary'), ans = det.querySelector('.ans');
+    sum.addEventListener('click', e => {
+      if (still || !ans.animate) return;
+      e.preventDefault();
+      if (det.open) {
+        const a = ans.animate([{height: ans.offsetHeight + 'px', opacity: 1}, {height: '0px', opacity: 0}], {duration: 300, easing: 'cubic-bezier(.4,0,.2,1)'});
+        a.onfinish = () => det.open = false;
+      } else {
+        det.open = true;
+        ans.animate([{height: '0px', opacity: 0}, {height: ans.offsetHeight + 'px', opacity: 1}], {duration: 380, easing: 'cubic-bezier(.2,.7,.2,1)'});
+      }
+    });
+  });
+
+  // Phone call bar: shows after the hero, hides near the form and the footer
+  const seen = new Set();
+  const heroEl = d.querySelector('.hero'), hideAt = [d.getElementById('contact'), d.querySelector('footer')];
+  const setBar = () => root.classList.toggle('cb-on', !seen.has(heroEl) && !hideAt.some(x => seen.has(x)) ? true : false);
+  if ('IntersectionObserver' in window) {
+    const bo = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); setBar(); }, {threshold: 0, rootMargin: '0px 0px -10% 0px'});
+    [heroEl, ...hideAt].forEach(x => bo.observe(x));
+  }
+  d.getElementById('cb-quote').addEventListener('click', e => { e.preventDefault(); d.getElementById('contact').scrollIntoView({behavior:'smooth'}); });
+
+  // ===== FRONT DESK CHAT (DEMO MODE) =====
+  // Scripted answers taken only from this page. It never makes up prices, areas or policies.
+  const fdBox = d.getElementById('fd'), fdFab = d.getElementById('fd-fab'), fdMsgs = d.getElementById('fd-msgs'),
+        fdForm = d.getElementById('fd-f'), fdIn = d.getElementById('fd-in'), fdTip = d.getElementById('fd-tip');
+  const STARTERS = [{t:"What's on the menu?"}, {t:'Do you have vegan food?'}, {t:'How do I get a price?'}, {t:'Do you cater baptisms?'}];
+  const QUOTE = type => ({t: type ? 'Get a quote for ' + type.label : 'Get a quote', go: type ? type.value : ''});
+  const EV = {
+    wedding: {label:'a wedding', value:'Wedding or celebration'}, holiday: {label:'a holiday event', value:'Holiday or community event'},
+    birthday: {label:'a birthday', value:'Birthday'}, graduation: {label:'a graduation', value:'Graduation'},
+    baptism: {label:'a baptism', value:'Baptism (Kristina)'}, office: {label:'an office event', value:'Corporate or office'}
+  };
+  const notListed = 'This site doesn\'t say yet, so I won\'t guess. Martha can tell you: call ' + PHONE + ' or email ' + EMAIL + '.';
+  const KB = [
+    [/\b(thank|thanks|thx|amesegnalehu|ameseginalehu)\b/, () => ["You're welcome! Enjoy planning your feast."]],
+    [/\b(coffee|buna|ceremony)\b/, () => ["A coffee ceremony isn't one of Martha's catering services. She caters weddings, holidays, birthdays, graduations, baptisms and office events.", [{t:"What's on the menu?"}]]],
+    [/(price|cost|how much|budget|per (person|guest|head)|quote|estimate|charge|\brates?\b|expensive|cheap)/, () => ['Prices depend on your guest count, menu and serving style, so Martha sends each event its own quote. The quote form takes about a minute, or you can call ' + PHONE + '.', [QUOTE(), {t:'Call Martha', tel:1}]]],
+    [/(vegan|vegetarian|fasting|\btsom\b|plant|meatless|no meat|dairy)/, () => ['Yes. The Yetsom Beyaynetu fasting platter is fully plant-based: misir wat, kik alicha, shiro, gomen and atkilt. Ethiopian fasting food is naturally vegan, and Martha\'s Mix puts fasting and meat dishes side by side.', [{t:'Tell me about the packages'}, QUOTE()]]],
+    [/(allerg|gluten|\bnuts?\b|spic|\bmild\b|\bhot\b|\bkids?\b|children)/, () => ['Dishes can be made mild for kids and anyone who likes less spice. For allergies, list them in your quote request so Martha can plan around them. I can\'t confirm which dishes are gluten-free, so please ask her directly.', [QUOTE()]]],
+    [/(injera|\bteff\b|new to|first time|how do (i|you) eat|what is ethiopian)/, () => ['Injera is a soft, spongy flatbread and every package comes with it. Tear off a piece, scoop up the stew, and skip the fork.', [{t:"What's on the menu?"}]]],
+    [/(wedding|engage|\bmelse\b|anniversar)/, () => ['Yes. Martha does full buffets for weddings, engagements, melse and anniversaries, with servers who keep the injera coming.', [QUOTE(EV.wedding)]]],
+    [/(holiday|enkutatash|meskel|genna|\bgena\b|christmas|fasika|easter|church|community)/, () => ['Yes. Enkutatash, Meskel, Genna, Fasika and every gathering in between, with large trays for church halls, community centers and family homes.', [QUOTE(EV.holiday)]]],
+    [/(birthday|bday|\bb-day\b)/, () => ['Yes. From a first birthday to a milestone fiftieth, with trays sized for the party and a spread everyone can share.', [QUOTE(EV.birthday)]]],
+    [/graduat/, () => ['Yes. At home, in a hall or in the backyard: drop-off trays or a served buffet for family and friends.', [QUOTE(EV.graduation)]]],
+    [/(baptism|kristina|christening)/, () => ['Yes. Martha caters Kristina celebrations for the whole family, with a warm, generous feast to welcome every guest.', [QUOTE(EV.baptism)]]],
+    [/(corporate|office|\bwork\b|\bteam\b|company|meeting|business|boxed)/, () => ['Yes. Team lunches, meetings and company events: boxed meals or a hot buffet, set up on time with plates, napkins and clear labels for vegan guests.', [QUOTE(EV.office)]]],
+    [/(set ?up|\bserv(e|ers|ing)\b|staff|clean ?up|drop.?off)/, () => ['For served events, Martha\'s team arrives early, sets up, serves your guests and leaves the space clean. Smaller gatherings can get drop-off trays that are ready to serve.', [QUOTE()]]],
+    [/(where|\barea\b|location|deliver|travel|\bcity\b|\bnear\b|how far away|philly|philadelphia|located|\bzip\b)/, () => ['Martha\'s service area isn\'t listed on this site yet. ' + notListed, [{t:'Call Martha', tel:1}]]],
+    [/(book|available|availability|reserve|\bdate\b|how far ahead|advance|notice|ahead)/, () => ['Send your date and guest count in the quote form, and Martha will confirm whether it\'s open. For big events and holidays, it\'s best to ask early.', [QUOTE()]]],
+    [/(minimum|smallest|how many|small (party|event|group)|guests|people|\blarge\b|\bbig\b)/, () => ['Martha cooks for everything from a team lunch for twelve to weddings with a hundred guests or more. The exact minimum isn\'t listed yet, so mention your guest count in the quote request.', [QUOTE()]]],
+    [/(deposit|\bpay\b|payment|\bcard\b|cash|zelle|venmo|refund|cancel)/, () => ['Payment and deposit details aren\'t on this site yet. Martha includes them with your quote.', [QUOTE()]]],
+    [/(menu|package|dish|food|\beat\b|platter|buffet|\bdoro\b|\btibs\b|\bwat\b|\bkitfo\b|options|offer)/, () => ['There are three packages, each with fresh injera:\n• Yetsom Beyaynetu: a vegan fasting platter\n• The Feast: doro wat, key wat and tibs\n• Martha\'s Mix: a buffet with fasting and meat dishes side by side\nYou can mix and match dishes too.', [{t:'Do you have vegan food?'}, QUOTE()]]],
+    [/(service|event|cater|occasion|party|what do you do)/, () => ['Martha caters weddings, holidays and community events, birthdays, graduations, baptisms, and office events.', [{t:"What's on the menu?"}, QUOTE()]]],
+    [/(phone|\bcall\b|number|email|contact|reach|talk|speak|human|person|someone)/, () => ['You can call Martha at ' + PHONE + ' or email ' + EMAIL + '. Or send the quote form and she\'ll get back to you.', [{t:'Call Martha', tel:1}, QUOTE()]]],
+    [/(hours|\bopen\b|\bclose\b|closed)/, () => ['Office hours aren\'t on this site yet. ' + notListed]],
+    [/^(hi|hello|hey|selam|salam|good (morning|afternoon|evening)|yo)\b/, () => ['Selam! Ask me about the menu, the events Martha caters, or how to get a quote.', STARTERS]]
+  ];
+  const answer = q => { const t = q.toLowerCase(); for (const [re, f] of KB) if (re.test(t)) return f(); return ['I can only answer from this website for now, and I don\'t see that here. Try one of these, or reach Martha at ' + PHONE + '.', STARTERS]; };
+  const scrollChat = () => fdMsgs.scrollTop = fdMsgs.scrollHeight;
+  const bub = (text, who) => { const b = d.createElement('div'); b.className = 'fd-m ' + who; b.textContent = text; fdMsgs.appendChild(b); scrollChat(); };
+  const chipRow = list => {
+    fdMsgs.querySelectorAll('.fd-chips').forEach(c => c.remove());
+    if (!list || !list.length) return;
+    const w = d.createElement('div'); w.className = 'fd-chips';
+    list.forEach(c => {
+      const b = d.createElement('button'); b.type = 'button'; b.className = 'fd-chip' + (c.go !== undefined || c.tel ? ' go' : ''); b.textContent = c.t;
+      b.onclick = () => {
+        if (c.tel) { location.href = TEL; return; }
+        if (c.go !== undefined) { if (c.go) type.value = c.go; chat(false); setTimeout(() => { d.getElementById('contact').scrollIntoView({behavior:'smooth'}); setTimeout(() => fName.focus({preventScroll:true}), 700); }, 250); return; }
+        ask(c.t);
+      };
+      w.appendChild(b);
+    });
+    fdMsgs.appendChild(w); scrollChat();
+  };
+  let busy = false, started = false;
+  const ask = text => {
+    if (busy) return; busy = true;
+    fdMsgs.querySelectorAll('.fd-chips').forEach(c => c.remove());
+    bub(text, 'me');
+    const dots = d.createElement('div'); dots.className = 'fd-dots'; dots.setAttribute('aria-label', 'Typing'); dots.innerHTML = '<i></i><i></i><i></i>';
+    fdMsgs.appendChild(dots); scrollChat();
+    setTimeout(() => { dots.remove(); const [a, c] = answer(text); bub(a, 'bot'); chipRow(c); busy = false; }, 650 + Math.min(text.length * 12, 500));
+  };
+  const chat = open => {
+    root.classList.toggle('fd-on', open);
+    fdBox.setAttribute('aria-hidden', !open); fdFab.setAttribute('aria-expanded', open);
+    fdFab.setAttribute('aria-label', open ? 'Close chat' : 'Open chat');
+    fdTip.classList.remove('on');
+    if (open && !started) { started = true; bub('Selam! I\'m Martha Catering\'s demo assistant. Ask me about the menu, the events Martha caters, or how to get a quote.', 'bot'); chipRow(STARTERS); }
+    if (open && innerWidth > 560) setTimeout(() => fdIn.focus({preventScroll:true}), 220);
+    if (!open) fdFab.focus({preventScroll:true});
+  };
+  fdFab.addEventListener('click', () => chat(!root.classList.contains('fd-on')));
+  d.getElementById('fd-x').addEventListener('click', () => chat(false));
+  d.getElementById('cb-chat').addEventListener('click', () => chat(true));
+  fdBox.addEventListener('keydown', e => { if (e.key === 'Escape') chat(false); });
+  d.addEventListener('pointerdown', e => { if (root.classList.contains('fd-on') && !fdBox.contains(e.target) && !fdFab.contains(e.target) && !e.target.closest('#cb-chat')) chat(false); });
+  fdForm.addEventListener('submit', e => { e.preventDefault(); const v = fdIn.value.trim(); if (v) { fdIn.value = ''; ask(v); } });
+  try { if (!sessionStorage.getItem('fd-tip')) setTimeout(() => { if (!started && innerWidth >= 980) { fdTip.classList.add('on'); sessionStorage.setItem('fd-tip', 1); setTimeout(() => fdTip.classList.remove('on'), 7000); } }, 6000); } catch (_) {}
+
+  const scr = d.querySelector('.hero .scr');
+  if (scr) scr.addEventListener('animationend', e => { if (e.target === scr) scr.classList.add('done'); });
+
+  d.getElementById('yr').textContent = new Date().getFullYear();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
