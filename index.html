@@ -716,8 +716,17 @@ html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopp
   scrim.addEventListener('click', () => setOpen(false));
   nav.querySelectorAll('a').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href');
-    e.preventDefault(); setOpen(false, false);
-    setTimeout(() => { const t = d.querySelector(id); window.__lenis ? __lenis.scrollTo(t, {offset: -84}) : t.scrollIntoView({behavior:'smooth'}); }, 60);
+    e.preventDefault(); e.stopPropagation();
+    const t = d.querySelector(id); if (!t) { setOpen(false, false); return; }
+    // body is fixed at top:-y while the menu is open, so the section's page position is its box top + y
+    const top = Math.max(0, t.getBoundingClientRect().top + y - 84);
+    setOpen(false, false);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (window.__lenis) __lenis.scrollTo(top, {duration: 1.1, force: true});
+      else window.scrollTo({top, behavior: 'smooth'});
+      // safety net: if the glide didn't land (some phones skip it), jump straight there
+      setTimeout(() => { if (Math.abs(scrollY - top) > 60) { scrollTo(0, top); window.__lenis && __lenis.scrollTo(top, {immediate: true, force: true}); } }, 1400);
+    }));
   }));
   addEventListener('keydown', e => {
     if (!isOpen()) return;
